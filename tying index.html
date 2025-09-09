@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeSpeed Pro - Typing Test</title>
+    <link rel="stylesheet" href="typing style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- header part of the website  -->
+    <header class="header">
+        <div class="container">
+            <div class="header-left">
+                <div class="logo">TS</div>
+                <h1>TypeSpeed Pro</h1>
+            </div>
+            <div class="header-right">
+                <button id="theme-toggle" class="icon-btn" title="Toggle Theme">
+                    <span class="sun-icon">☀️</span>
+                </button>
+                <button id="sound-toggle" class="icon-btn" title="Toggle Sound">
+                    <span class="volume-icon">🔊</span>
+                </button>
+                <div class="profile">
+                    <div class="avatar">👤</div>
+                    <span>Guest</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- display boc of test -->
+        <div class="card settings-card">
+            <h2>Test Configuration</h2>
+            <div class="settings-grid">
+                <div class="setting-group">
+                    <label>Duration</label>
+                    <div class="duration-buttons">
+                        <button class="duration-btn" data-duration="30">30s</button>
+                        <button class="duration-btn active" data-duration="60">1m</button>
+                        <button class="duration-btn" data-duration="120">2m</button>
+                        <button class="duration-btn" data-duration="300">5m</button>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <label>Difficulty</label>
+                    <select id="difficulty-select">
+                        <option value="beginner">Beginner (Common Words)</option>
+                        <option value="intermediate" selected>Intermediate (Mixed Text)</option>
+                        <option value="advanced">Advanced (Technical Terms)</option>
+                        <option value="expert">Expert (Special Characters)</option>
+                    </select>
+                </div>
+                <div class="setting-group">
+                    <label>Language</label>
+                    <select id="language-select">
+                        <option value="en" selected>English</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                    </select>
+                </div>
+            </div>
+            <div class="start-section">
+                <button id="start-test-btn" class="start-btn">Start Typing Test</button>
+            </div>
+        </div>
+
+        <!-- result guide ///-->
+        <div class="stats-grid" id="live-stats">
+            <div class="stat-card">
+                <div class="stat-value" id="stat-wpm">0</div>
+                <div class="stat-label">WPM</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-accuracy">100%</div>
+                <div class="stat-label">Accuracy</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-errors">0</div>
+                <div class="stat-label">Errors</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-time">60</div>
+                <div class="stat-label">Time Left</div>
+            </div>
+        </div>
+
+        <!-- input box of typing -->
+        <div class="card typing-card">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="typing-content">
+                <div class="text-display" id="text-display">
+                    Configure your test settings and click 'Start Test' to begin
+                </div>
+                <div class="input-container">
+                    <textarea id="typing-input" placeholder="Start typing here..." disabled></textarea>
+                    <div class="input-status" id="input-status">Press 'Start Test' to begin</div>
+                </div>
+                <div class="controls" id="test-controls" style="display: none;">
+                    <button id="reset-btn" class="secondary-btn">Reset Test</button>
+                </div>
+            </div>
+        </div>
+
+        <!--    persanl ranking  -->
+        <div class="card leaderboard-card">
+            <h3 class="section-title">
+                <span class="icon">⚡</span>
+                Personal Best
+            </h3>
+            <div id="personal-best-content">
+                <div class="empty-state">
+                    <div class="empty-icon">📊</div>
+                    <p>Complete your first test to see your records here</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Chart -->
+        <div class="card chart-card">
+            <h3 class="section-title">
+                <span class="icon">📈</span>
+                Performance Over Time
+            </h3>
+            <div id="chart-content">
+                <div class="empty-state">
+                    <div class="empty-icon">📈</div>
+                    <p>Complete multiple tests to see your progress chart</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!--     result    font  taking on font icon  website   on goggle -->
+    <div id="results-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="success-icon">✅</div>
+                <h2>Test Complete!</h2>
+                <p>Here's your detailed performance breakdown</p>
+            </div>
+            <div class="results-grid" id="results-metrics">
+                <!-- logic -->
+            </div>
+            <div id="common-mistakes" style="display: none;">
+                <h4>Common Mistakes</h4>
+                <div id="mistakes-list"></div>
+            </div>
+            <div class="modal-actions">
+                <button id="retry-btn" class="primary-btn">Try Again</button>
+                <button id="close-results-btn" class="secondary-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 TypeSpeed Pro. Built for typing enthusiasts worldwide.</p>
+        </div>
+    </footer>
+
+    <script src="typing script.js"></script>
+</body>
+
+</html>
